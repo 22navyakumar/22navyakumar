@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360" role="img" aria-label="Aesthetic Hub MLOps architecture">
+<title>Aesthetic Hub MLOps architecture</title>
+<style>
+  .bg { fill:#ffffff; stroke:#d0d7de; }
+  .t1 { fill:#191919; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; }
+  .t2 { fill:#666666; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; }
+  .grid { stroke:#e6e6e6; stroke-width:1; }
+  .axis { stroke:#bdbdbd; stroke-width:1; }
+  .s1 { fill:#257de0; }
+  .s2 { fill:#f47230; }
+  .ref { fill:#b5b5b5; }
+  .refline { stroke:#8a8a8a; stroke-width:1.5; stroke-dasharray:4 4; }
+  .box { fill:#f6f8fa; stroke:#d0d7de; }
+  .boxhl { fill:#eaf3fd; stroke:#257de0; }
+  .arrow { stroke:#8a8a8a; stroke-width:1.5; fill:none; }
+  .arrowhead { fill:#8a8a8a; }
+  .accent { fill:#257de0; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill:#0d1117; stroke:#30363d; }
+    .t1 { fill:#efefef; }
+    .t2 { fill:#9c9c9c; }
+    .grid { stroke:#262b31; }
+    .axis { stroke:#484f58; }
+    .s1 { fill:#338ced; }
+    .s2 { fill:#e76624; }
+    .ref { fill:#5a5f66; }
+    .refline { stroke:#8b949e; }
+    .box { fill:#161b22; stroke:#30363d; }
+    .boxhl { fill:#0f2440; stroke:#338ced; }
+    .arrow { stroke:#8b949e; }
+    .arrowhead { fill:#8b949e; }
+    .accent { fill:#338ced; }
+  }
+</style>
+<rect class="bg" x="0.5" y="0.5" width="879" height="359" rx="12"/>
+<text class="t1" x="28" y="40" font-size="18" font-weight="700" text-anchor="start">Aesthetic Hub · MLOps platform on Chameleon Cloud</text>
+<text class="t2" x="28" y="62" font-size="13" font-weight="400" text-anchor="start">Infrastructure as code → Kubernetes → GitOps model delivery with monitoring</text>
+<rect class="box" x="28" y="86" width="170" height="76" rx="10"/>
+<text class="t1" x="113.0" y="110" font-size="13.5" font-weight="600" text-anchor="middle">Terraform</text>
+<text class="t2" x="113.0" y="130" font-size="11.5" font-weight="400" text-anchor="middle">OpenStack VMs</text>
+<text class="t2" x="113.0" y="147" font-size="11.5" font-weight="400" text-anchor="middle">KVM@TACC</text>
+<rect class="box" x="232" y="86" width="170" height="76" rx="10"/>
+<text class="t1" x="317.0" y="110" font-size="13.5" font-weight="600" text-anchor="middle">Ansible</text>
+<text class="t2" x="317.0" y="130" font-size="11.5" font-weight="400" text-anchor="middle">node setup, K8s,</text>
+<text class="t2" x="317.0" y="147" font-size="11.5" font-weight="400" text-anchor="middle">ArgoCD bootstrap</text>
+<rect class="boxhl" x="436" y="86" width="416" height="76" rx="10"/>
+<text class="t1" x="644.0" y="110" font-size="13.5" font-weight="600" text-anchor="middle">Kubernetes cluster</text>
+<text class="t2" x="644.0" y="130" font-size="11.5" font-weight="400" text-anchor="middle">Immich app (server, web, ML) · Postgres · Redis</text>
+<text class="t2" x="644.0" y="147" font-size="11.5" font-weight="400" text-anchor="middle">HPA autoscaling · persistent volumes</text>
+<line class="arrow" x1="198" y1="124" x2="224.0" y2="124.0"/><polygon class="arrowhead" points="232,124 224.0,119.5 224.0,128.5"/>
+<line class="arrow" x1="402" y1="124" x2="428.0" y2="124.0"/><polygon class="arrowhead" points="436,124 428.0,119.5 428.0,128.5"/>
+<rect class="box" x="28" y="200" width="170" height="92" rx="10"/>
+<text class="t1" x="113.0" y="224" font-size="13.5" font-weight="600" text-anchor="middle">Argo Workflows</text>
+<text class="t2" x="113.0" y="244" font-size="11.5" font-weight="400" text-anchor="middle">train → evaluate</text>
+<text class="t2" x="113.0" y="261" font-size="11.5" font-weight="400" text-anchor="middle">cron + event triggers</text>
+<rect class="box" x="232" y="200" width="170" height="92" rx="10"/>
+<text class="t1" x="317.0" y="224" font-size="13.5" font-weight="600" text-anchor="middle">MLflow + MinIO</text>
+<text class="t2" x="317.0" y="244" font-size="11.5" font-weight="400" text-anchor="middle">experiment tracking,</text>
+<text class="t2" x="317.0" y="261" font-size="11.5" font-weight="400" text-anchor="middle">model registry, artifacts</text>
+<rect class="box" x="436" y="200" width="240" height="92" rx="10"/>
+<text class="t1" x="556.0" y="224" font-size="13.5" font-weight="600" text-anchor="middle">GitOps rollout (ArgoCD + Helm)</text>
+<text class="t2" x="556.0" y="244" font-size="11.5" font-weight="400" text-anchor="middle">staging → canary (10%)</text>
+<text class="t2" x="556.0" y="261" font-size="11.5" font-weight="400" text-anchor="middle">→ production · rollback</text>
+<rect class="box" x="700" y="200" width="152" height="92" rx="10"/>
+<text class="t1" x="776.0" y="224" font-size="13.5" font-weight="600" text-anchor="middle">Observability</text>
+<text class="t2" x="776.0" y="244" font-size="11.5" font-weight="400" text-anchor="middle">Prometheus</text>
+<text class="t2" x="776.0" y="261" font-size="11.5" font-weight="400" text-anchor="middle">Alertmanager · Grafana</text>
+<line class="arrow" x1="198" y1="246" x2="224.0" y2="246.0"/><polygon class="arrowhead" points="232,246 224.0,241.5 224.0,250.5"/>
+<line class="arrow" x1="402" y1="246" x2="428.0" y2="246.0"/><polygon class="arrowhead" points="436,246 428.0,241.5 428.0,250.5"/>
+<line class="arrow" x1="644" y1="162" x2="644.0" y2="192.0"/><polygon class="arrowhead" points="644,200 648.5,192.0 639.5,192.0"/>
+<line class="arrow" x1="776" y1="200" x2="776.0" y2="170.0"/><polygon class="arrowhead" points="776,162 771.5,170.0 780.5,170.0"/>
+<text class="t2" x="28" y="338" font-size="11.5" font-weight="400" text-anchor="start">Serving: ONNX aesthetic-scoring models (global + personalized MLP) on Triton, with a backfill CronJob scoring the photo library</text>
+</svg>
