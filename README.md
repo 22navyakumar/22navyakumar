@@ -27,6 +27,13 @@ My part of the team project [cache-me-if-you-can](https://github.com/anokhimehta
 I owned the graph-partitioning experiment in this four-person project. I swept `min_block_size`, the partitioner and forced op fallbacks across 22 configs, mapped every TensorRT/PyTorch region, and timed each config on an A100. A single engine is 6.6× faster than eager. Each boundary adds cost (Spearman 0.93 between boundary count and latency). The team then showed that one tuned CUDA Graphs config stays within 0.5% of the best on every held-out batch × sequence shape.
 `Torch-TensorRT` `TensorRT` `CUDA Graphs` `FP16` `A100`
 
+### 🎯 [llm-strategy-shift-detection](https://github.com/22navyakumar/llm-strategy-shift-detection): game-theoretic scheduling for multi-tenant LLM serving
+
+<a href="https://github.com/22navyakumar/llm-strategy-shift-detection"><img src="./assets/scheduler-slo.svg" alt="SLO attainment per tenant at 1.5x load for six schedulers: FCFS, static priority, weighted fair, DRF, equal partition and Nash bargaining. Nash bargaining reaches 88% for chat, 30% for code and 52% for batch at 766 output tokens per second." width="100%"></a>
+
+When chat, coding-assistant and batch tenants share one GPU, who gets served? I built a continuous-batching simulator with KV-cache admission and roofline-derived A100 / Llama-2-7B costs. I then implemented a weighted Nash-bargaining scheduler (an exact water-filling solver, under 2 µs per iteration) and compared it against FCFS, priority, weighted fair sharing, DRF and an equal partition. One finding: without preemption, *reserving* capacity matters more than *ordering* requests. Next: experiments where tenants misreport their needs. *(NYU ECE-GY 6263 Game Theory · simulator results, not a production engine)*
+`Python` `continuous batching` `KV-cache admission` `SLOs` `Nash bargaining` `DRF`
+
 ### 🔐 [Sumcheck](https://github.com/Srijan1972/Sumcheck): zero-knowledge proof kernels in JAX on CPU, GPU and TPU
 
 <a href="https://github.com/Srijan1972/Sumcheck"><img src="./assets/sumcheck-speedup.svg" alt="Sum-Check prover latency at 16 variables on CPU, original vs optimized: a 0.68 to 0.20 ms (3.4x), a*b 2.12 to 0.32 ms (6.6x), a*b+c 3.43 to 0.39 ms (8.8x), a*b*c 4.28 to 0.45 ms (9.5x)." width="100%"></a>

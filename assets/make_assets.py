@@ -24,6 +24,7 @@ STYLE = f"""
   .axis {{ stroke:#bdbdbd; stroke-width:1; }}
   .s1 {{ fill:#257de0; }}
   .s2 {{ fill:#f47230; }}
+  .s3 {{ fill:#00b894; }}
   .ref {{ fill:#b5b5b5; }}
   .refline {{ stroke:#8a8a8a; stroke-width:1.5; stroke-dasharray:4 4; }}
   .box {{ fill:#f6f8fa; stroke:#d0d7de; }}
@@ -39,6 +40,7 @@ STYLE = f"""
     .axis {{ stroke:#484f58; }}
     .s1 {{ fill:#338ced; }}
     .s2 {{ fill:#e76624; }}
+    .s3 {{ fill:#00a888; }}
     .ref {{ fill:#5a5f66; }}
     .refline {{ stroke:#8b949e; }}
     .box {{ fill:#161b22; stroke:#30363d; }}
@@ -300,4 +302,47 @@ def sumcheck():
     write("sumcheck-speedup.svg", svg(W, H, "\n".join(b), "Sum-Check prover speedup"))
 
 
-banner(); highlights(); qwen(); trt(); arch(); sumcheck()
+# ---------------------------------------------------------------- multi-tenant scheduler chart
+def sched():
+    import json
+    d = json.load(open(os.path.join(SRC, "llm-strategy-shift-detection/results/phase2_mixed_3tenant_load1.5.json")))
+    names = [("fcfs", "FCFS"), ("priority", "Static priority"), ("wfq", "Weighted fair"), ("drf", "DRF"),
+             ("partition", "Equal partition"), ("nash", "Nash bargaining (ours)")]
+    tenants = [("chat", "s1"), ("code", "s2"), ("batch", "s3")]
+    rows = []
+    for key, lab in names:
+        runs = d["policies"][key]["runs"]
+        att = [sum(r["tenants"][t]["slo_attainment"] for r in runs) / len(runs) for t, _ in tenants]
+        tps = d["policies"][key]["aggregate"]["output_tokens_per_s"]["mean"]
+        rows.append((lab, att, tps))
+    W, H = 880, 500
+    b = [text(28, 40, "Multi-tenant LLM serving · who meets their latency SLO?", size=18, weight=700),
+         text(28, 62, "Share of each tenant’s requests within SLO at 1.5× load · continuous-batching simulator, "
+              "Llama-2-7B on A100 (roofline costs) · 10 seeds", cls="t2", size=13)]
+    top, lx = 96, 200
+    plotw = 480
+    for k in range(0, 11, 2):
+        gx = lx + k / 10 * plotw
+        b.append(f'<line class="grid" x1="{gx}" y1="{top-6}" x2="{gx}" y2="{top+6*50}"/>')
+        b.append(text(gx, top + 6 * 50 + 16, f"{k*10}%", cls="t2", size=11, anchor="middle"))
+    b.append(text(lx + plotw + 30, top - 10, "output tok/s", cls="t2", size=11.5))
+    for i, (lab, att, tps) in enumerate(rows):
+        y = top + i * 50
+        ours = "ours" in lab
+        b.append(text(lx - 12, y + 26, lab, size=13, weight=700 if ours else 400, anchor="end"))
+        for j, ((t, cls), a) in enumerate(zip(tenants, att)):
+            yy = y + j * 13
+            b.append(hbar(lx, yy, a * plotw, 11, cls))
+        b.append(text(lx + plotw + 30, y + 26, f"{tps:.0f}", size=13, weight=700 if ours else 400))
+    b.append(f'<line class="axis" x1="{lx}" y1="{top-6}" x2="{lx}" y2="{top+6*50}"/>')
+    lgx = 28
+    for (t, cls), lab in zip(tenants, ["chat (tight SLO)", "code", "batch (loose SLO)"]):
+        b.append(f'<rect class="{cls}" x="{lgx}" y="{H-70}" width="12" height="12" rx="3"/>')
+        b.append(text(lgx + 18, H - 60, lab, cls="t2", size=12))
+        lgx += 18 + len(lab) * 6.6 + 24
+    b.append(text(28, H - 24, "Synthetic simulator results, not a production engine · bargaining sits between DRF and the "
+                  "equal partition; it does not beat static priority here", cls="t2", size=11.5))
+    write("scheduler-slo.svg", svg(W, H, "\n".join(b), "Multi-tenant LLM scheduler SLO attainment"))
+
+
+banner(); highlights(); qwen(); trt(); arch(); sumcheck(); sched()

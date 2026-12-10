@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" role="img" aria-label="Multi-tenant LLM scheduler SLO attainment">
+<title>Multi-tenant LLM scheduler SLO attainment</title>
+<style>
+  .bg { fill:#ffffff; stroke:#d0d7de; }
+  .t1 { fill:#191919; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; }
+  .t2 { fill:#666666; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; }
+  .grid { stroke:#e6e6e6; stroke-width:1; }
+  .axis { stroke:#bdbdbd; stroke-width:1; }
+  .s1 { fill:#257de0; }
+  .s2 { fill:#f47230; }
+  .s3 { fill:#00b894; }
+  .ref { fill:#b5b5b5; }
+  .refline { stroke:#8a8a8a; stroke-width:1.5; stroke-dasharray:4 4; }
+  .box { fill:#f6f8fa; stroke:#d0d7de; }
+  .boxhl { fill:#eaf3fd; stroke:#257de0; }
+  .arrow { stroke:#8a8a8a; stroke-width:1.5; fill:none; }
+  .arrowhead { fill:#8a8a8a; }
+  .accent { fill:#257de0; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill:#0d1117; stroke:#30363d; }
+    .t1 { fill:#efefef; }
+    .t2 { fill:#9c9c9c; }
+    .grid { stroke:#262b31; }
+    .axis { stroke:#484f58; }
+    .s1 { fill:#338ced; }
+    .s2 { fill:#e76624; }
+    .s3 { fill:#00a888; }
+    .ref { fill:#5a5f66; }
+    .refline { stroke:#8b949e; }
+    .box { fill:#161b22; stroke:#30363d; }
+    .boxhl { fill:#0f2440; stroke:#338ced; }
+    .arrow { stroke:#8b949e; }
+    .arrowhead { fill:#8b949e; }
+    .accent { fill:#338ced; }
+  }
+</style>
+<rect class="bg" x="0.5" y="0.5" width="879" height="499" rx="12"/>
+<text class="t1" x="28" y="40" font-size="18" font-weight="700" text-anchor="start">Multi-tenant LLM serving · who meets their latency SLO?</text>
+<text class="t2" x="28" y="62" font-size="13" font-weight="400" text-anchor="start">Share of each tenant’s requests within SLO at 1.5× load · continuous-batching simulator, Llama-2-7B on A100 (roofline costs) · 10 seeds</text>
+<line class="grid" x1="200.0" y1="90" x2="200.0" y2="396"/>
+<text class="t2" x="200.0" y="412" font-size="11" font-weight="400" text-anchor="middle">0%</text>
+<line class="grid" x1="296.0" y1="90" x2="296.0" y2="396"/>
+<text class="t2" x="296.0" y="412" font-size="11" font-weight="400" text-anchor="middle">20%</text>
+<line class="grid" x1="392.0" y1="90" x2="392.0" y2="396"/>
+<text class="t2" x="392.0" y="412" font-size="11" font-weight="400" text-anchor="middle">40%</text>
+<line class="grid" x1="488.0" y1="90" x2="488.0" y2="396"/>
+<text class="t2" x="488.0" y="412" font-size="11" font-weight="400" text-anchor="middle">60%</text>
+<line class="grid" x1="584.0" y1="90" x2="584.0" y2="396"/>
+<text class="t2" x="584.0" y="412" font-size="11" font-weight="400" text-anchor="middle">80%</text>
+<line class="grid" x1="680.0" y1="90" x2="680.0" y2="396"/>
+<text class="t2" x="680.0" y="412" font-size="11" font-weight="400" text-anchor="middle">100%</text>
+<text class="t2" x="710" y="86" font-size="11.5" font-weight="400" text-anchor="start">output tok/s</text>
+<text class="t1" x="188" y="122" font-size="13" font-weight="400" text-anchor="end">FCFS</text>
+<path class="s1" d="M200,96 H284.4392391229646 Q288.4392391229646,96 288.4392391229646,100 V103 Q288.4392391229646,107 284.4392391229646,107 H200 Z"/>
+<path class="s2" d="M200,109 H265.8444406568437 Q269.8444406568437,109 269.8444406568437,113 V116 Q269.8444406568437,120 265.8444406568437,120 H200 Z"/>
+<path class="s3" d="M200,122 H548.4030709574657 Q552.4030709574657,122 552.4030709574657,126 V129 Q552.4030709574657,133 548.4030709574657,133 H200 Z"/>
+<text class="t1" x="710" y="122" font-size="13" font-weight="400" text-anchor="start">792</text>
+<text class="t1" x="188" y="172" font-size="13" font-weight="400" text-anchor="end">Static priority</text>
+<path class="s1" d="M200,146 H604.8364567073762 Q608.8364567073762,146 608.8364567073762,150 V153 Q608.8364567073762,157 604.8364567073762,157 H200 Z"/>
+<path class="s2" d="M200,159 H374.5504050436776 Q378.5504050436776,159 378.5504050436776,163 V166 Q378.5504050436776,170 374.5504050436776,170 H200 Z"/>
+<path class="s3" d="M200,172 H462.8499804632124 Q466.8499804632124,172 466.8499804632124,176 V179 Q466.8499804632124,183 462.8499804632124,183 H200 Z"/>
+<text class="t1" x="710" y="172" font-size="13" font-weight="400" text-anchor="start">799</text>
+<text class="t1" x="188" y="222" font-size="13" font-weight="400" text-anchor="end">Weighted fair</text>
+<path class="s1" d="M200,196 H596.7397563700034 Q600.7397563700034,196 600.7397563700034,200 V203 Q600.7397563700034,207 596.7397563700034,207 H200 Z"/>
+<path class="s2" d="M200,209 H320.717981796084 Q324.717981796084,209 324.717981796084,213 V216 Q324.717981796084,220 320.717981796084,220 H200 Z"/>
+<path class="s3" d="M200,222 H511.57893314586977 Q515.5789331458698,222 515.5789331458698,226 V229 Q515.5789331458698,233 511.57893314586977,233 H200 Z"/>
+<text class="t1" x="710" y="222" font-size="13" font-weight="400" text-anchor="start">800</text>
+<text class="t1" x="188" y="272" font-size="13" font-weight="400" text-anchor="end">DRF</text>
+<path class="s1" d="M200,246 H605.2435932716181 Q609.2435932716181,246 609.2435932716181,250 V253 Q609.2435932716181,257 605.2435932716181,257 H200 Z"/>
+<path class="s2" d="M200,259 H318.5737432304264 Q322.5737432304264,259 322.5737432304264,263 V266 Q322.5737432304264,270 318.5737432304264,270 H200 Z"/>
+<path class="s3" d="M200,272 H485.2335388352124 Q489.2335388352124,272 489.2335388352124,276 V279 Q489.2335388352124,283 485.2335388352124,283 H200 Z"/>
+<text class="t1" x="710" y="272" font-size="13" font-weight="400" text-anchor="start">800</text>
+<text class="t1" x="188" y="322" font-size="13" font-weight="400" text-anchor="end">Equal partition</text>
+<path class="s1" d="M200,296 H648.2113365349385 Q652.2113365349385,296 652.2113365349385,300 V303 Q652.2113365349385,307 648.2113365349385,307 H200 Z"/>
+<path class="s2" d="M200,309 H345.02965338807996 Q349.02965338807996,309 349.02965338807996,313 V316 Q349.02965338807996,320 345.02965338807996,320 H200 Z"/>
+<path class="s3" d="M200,322 H386.33309946296686 Q390.33309946296686,322 390.33309946296686,326 V329 Q390.33309946296686,333 386.33309946296686,333 H200 Z"/>
+<text class="t1" x="710" y="322" font-size="13" font-weight="400" text-anchor="start">660</text>
+<text class="t1" x="188" y="372" font-size="13" font-weight="700" text-anchor="end">Nash bargaining (ours)</text>
+<path class="s1" d="M200,346 H616.8513944633603 Q620.8513944633603,346 620.8513944633603,350 V353 Q620.8513944633603,357 616.8513944633603,357 H200 Z"/>
+<path class="s2" d="M200,359 H338.83691408830225 Q342.83691408830225,359 342.83691408830225,363 V366 Q342.83691408830225,370 338.83691408830225,370 H200 Z"/>
+<path class="s3" d="M200,372 H445.71239783169335 Q449.71239783169335,372 449.71239783169335,376 V379 Q449.71239783169335,383 445.71239783169335,383 H200 Z"/>
+<text class="t1" x="710" y="372" font-size="13" font-weight="700" text-anchor="start">766</text>
+<line class="axis" x1="200" y1="90" x2="200" y2="396"/>
+<rect class="s1" x="28" y="430" width="12" height="12" rx="3"/>
+<text class="t2" x="46" y="440" font-size="12" font-weight="400" text-anchor="start">chat (tight SLO)</text>
+<rect class="s2" x="175.6" y="430" width="12" height="12" rx="3"/>
+<text class="t2" x="193.6" y="440" font-size="12" font-weight="400" text-anchor="start">code</text>
+<rect class="s3" x="244.0" y="430" width="12" height="12" rx="3"/>
+<text class="t2" x="262.0" y="440" font-size="12" font-weight="400" text-anchor="start">batch (loose SLO)</text>
+<text class="t2" x="28" y="476" font-size="11.5" font-weight="400" text-anchor="start">Synthetic simulator results, not a production engine · bargaining sits between DRF and the equal partition; it does not beat static priority here</text>
+</svg>
