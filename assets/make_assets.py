@@ -79,10 +79,10 @@ def banner():
     W, H = 880, 170
     b = []
     b.append(text(40, 70, "Navya Kumar", size=36, weight=700))
-    b.append(text(40, 102, "Graduate student @ NYU · making large models fast, cheap and reliable to run",
+    b.append(text(40, 102, "ML inference &amp; performance engineering · graduate student @ NYU",
                   cls="t2", size=16))
-    chips = ["LLM / VLM inference", "TensorRT &amp; compilers", "KV-cache compression", "MLOps on Kubernetes",
-             "Self-supervised learning"]
+    chips = ["Torch-TensorRT · CUDA Graphs", "KV-cache compression", "JAX / XLA kernels",
+             "GPU · TPU benchmarking", "Serving on K8s"]
     x = 40
     for c in chips:
         w = 12 + len(c.replace("&amp;", "&")) * 6.6 + 12
@@ -90,7 +90,28 @@ def banner():
         b.append(text(x + w / 2, 141, c, cls="t1", size=12.5, anchor="middle"))
         x += w + 8
     b.append(f'<rect class="accent" x="0.5" y="20" width="5" height="90" rx="2"/>')
-    write("banner.svg", svg(W, H, "\n".join(b), "Navya Kumar: efficient ML and ML systems"))
+    write("banner.svg", svg(W, H, "\n".join(b), "Navya Kumar: ML inference and performance engineering"))
+
+
+def highlights():
+    """Hero-number tiles. Every value is traceable to a result file or report."""
+    tiles = [
+        ("6.6×", "faster than PyTorch eager", "DistilBERT as one TensorRT", "engine · A100, FP16"),
+        ("9.5×", "faster Sum-Check prover", "my JAX rewrite of the", "32-bit prover · CPU"),
+        ("510×", "CPU → GPU speedup", "Sum-Check in JAX (team)", "RTX PRO 6000"),
+        ("1.5×", "slower prefill, not faster", "H2O KV compression at 50%", "vs. no compression · Qwen3-VL"),
+    ]
+    W, H = 880, 150
+    tw, gap, x0 = 205, 12, 14
+    b = []
+    for i, (big, l1, l2, l3) in enumerate(tiles):
+        x = x0 + i * (tw + gap)
+        b.append(f'<rect class="box" x="{x}" y="14" width="{tw}" height="{H-28}" rx="10"/>')
+        b.append(text(x + 16, 58, big, size=32, weight=700))
+        b.append(text(x + 16, 82, l1, size=13, weight=600))
+        b.append(text(x + 16, 102, l2, cls="t2", size=11.5))
+        b.append(text(x + 16, 118, l3, cls="t2", size=11.5))
+    write("highlights.svg", svg(W, H, "\n".join(b), "Headline inference results"))
 
 
 # ---------------------------------------------------------------- qwen chart
@@ -279,4 +300,4 @@ def sumcheck():
     write("sumcheck-speedup.svg", svg(W, H, "\n".join(b), "Sum-Check prover speedup"))
 
 
-banner(); qwen(); trt(); arch(); sumcheck()
+banner(); highlights(); qwen(); trt(); arch(); sumcheck()

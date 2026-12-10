@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="150" viewBox="0 0 880 150" role="img" aria-label="Headline inference results">
+<title>Headline inference results</title>
+<style>
+  .bg { fill:#ffffff; stroke:#d0d7de; }
+  .t1 { fill:#191919; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; }
+  .t2 { fill:#666666; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; }
+  .grid { stroke:#e6e6e6; stroke-width:1; }
+  .axis { stroke:#bdbdbd; stroke-width:1; }
+  .s1 { fill:#257de0; }
+  .s2 { fill:#f47230; }
+  .ref { fill:#b5b5b5; }
+  .refline { stroke:#8a8a8a; stroke-width:1.5; stroke-dasharray:4 4; }
+  .box { fill:#f6f8fa; stroke:#d0d7de; }
+  .boxhl { fill:#eaf3fd; stroke:#257de0; }
+  .arrow { stroke:#8a8a8a; stroke-width:1.5; fill:none; }
+  .arrowhead { fill:#8a8a8a; }
+  .accent { fill:#257de0; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill:#0d1117; stroke:#30363d; }
+    .t1 { fill:#efefef; }
+    .t2 { fill:#9c9c9c; }
+    .grid { stroke:#262b31; }
+    .axis { stroke:#484f58; }
+    .s1 { fill:#338ced; }
+    .s2 { fill:#e76624; }
+    .ref { fill:#5a5f66; }
+    .refline { stroke:#8b949e; }
+    .box { fill:#161b22; stroke:#30363d; }
+    .boxhl { fill:#0f2440; stroke:#338ced; }
+    .arrow { stroke:#8b949e; }
+    .arrowhead { fill:#8b949e; }
+    .accent { fill:#338ced; }
+  }
+</style>
+<rect class="bg" x="0.5" y="0.5" width="879" height="149" rx="12"/>
+<rect class="box" x="14" y="14" width="205" height="122" rx="10"/>
+<text class="t1" x="30" y="58" font-size="32" font-weight="700" text-anchor="start">6.6×</text>
+<text class="t1" x="30" y="82" font-size="13" font-weight="600" text-anchor="start">faster than PyTorch eager</text>
+<text class="t2" x="30" y="102" font-size="11.5" font-weight="400" text-anchor="start">DistilBERT as one TensorRT</text>
+<text class="t2" x="30" y="118" font-size="11.5" font-weight="400" text-anchor="start">engine · A100, FP16</text>
+<rect class="box" x="231" y="14" width="205" height="122" rx="10"/>
+<text class="t1" x="247" y="58" font-size="32" font-weight="700" text-anchor="start">9.5×</text>
+<text class="t1" x="247" y="82" font-size="13" font-weight="600" text-anchor="start">faster Sum-Check prover</text>
+<text class="t2" x="247" y="102" font-size="11.5" font-weight="400" text-anchor="start">my JAX rewrite of the</text>
+<text class="t2" x="247" y="118" font-size="11.5" font-weight="400" text-anchor="start">32-bit prover · CPU</text>
+<rect class="box" x="448" y="14" width="205" height="122" rx="10"/>
+<text class="t1" x="464" y="58" font-size="32" font-weight="700" text-anchor="start">510×</text>
+<text class="t1" x="464" y="82" font-size="13" font-weight="600" text-anchor="start">CPU → GPU speedup</text>
+<text class="t2" x="464" y="102" font-size="11.5" font-weight="400" text-anchor="start">Sum-Check in JAX (team)</text>
+<text class="t2" x="464" y="118" font-size="11.5" font-weight="400" text-anchor="start">RTX PRO 6000</text>
+<rect class="box" x="665" y="14" width="205" height="122" rx="10"/>
+<text class="t1" x="681" y="58" font-size="32" font-weight="700" text-anchor="start">1.5×</text>
+<text class="t1" x="681" y="82" font-size="13" font-weight="600" text-anchor="start">slower prefill, not faster</text>
+<text class="t2" x="681" y="102" font-size="11.5" font-weight="400" text-anchor="start">H2O KV compression at 50%</text>
+<text class="t2" x="681" y="118" font-size="11.5" font-weight="400" text-anchor="start">vs. no compression · Qwen3-VL</text>
+</svg>
