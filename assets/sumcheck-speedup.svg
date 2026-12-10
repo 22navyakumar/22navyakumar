@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" role="img" aria-label="Sum-Check prover speedup">
+<title>Sum-Check prover speedup</title>
+<style>
+  .bg { fill:#ffffff; stroke:#d0d7de; }
+  .t1 { fill:#191919; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; }
+  .t2 { fill:#666666; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; }
+  .grid { stroke:#e6e6e6; stroke-width:1; }
+  .axis { stroke:#bdbdbd; stroke-width:1; }
+  .s1 { fill:#257de0; }
+  .s2 { fill:#f47230; }
+  .ref { fill:#b5b5b5; }
+  .refline { stroke:#8a8a8a; stroke-width:1.5; stroke-dasharray:4 4; }
+  .box { fill:#f6f8fa; stroke:#d0d7de; }
+  .boxhl { fill:#eaf3fd; stroke:#257de0; }
+  .arrow { stroke:#8a8a8a; stroke-width:1.5; fill:none; }
+  .arrowhead { fill:#8a8a8a; }
+  .accent { fill:#257de0; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill:#0d1117; stroke:#30363d; }
+    .t1 { fill:#efefef; }
+    .t2 { fill:#9c9c9c; }
+    .grid { stroke:#262b31; }
+    .axis { stroke:#484f58; }
+    .s1 { fill:#338ced; }
+    .s2 { fill:#e76624; }
+    .ref { fill:#5a5f66; }
+    .refline { stroke:#8b949e; }
+    .box { fill:#161b22; stroke:#30363d; }
+    .boxhl { fill:#0f2440; stroke:#338ced; }
+    .arrow { stroke:#8b949e; }
+    .arrowhead { fill:#8b949e; }
+    .accent { fill:#338ced; }
+  }
+</style>
+<rect class="bg" x="0.5" y="0.5" width="879" height="399" rx="12"/>
+<text class="t1" x="28" y="40" font-size="18" font-weight="700" text-anchor="start">Sum-Check prover in JAX · my rewrite of the 32-bit prover</text>
+<text class="t2" x="28" y="62" font-size="13" font-weight="400" text-anchor="start">Median latency per polynomial, 16 variables, CPU · lower is better</text>
+<line class="grid" x1="120.0" y1="92" x2="120.0" y2="304"/>
+<text class="t2" x="120.0" y="322" font-size="11" font-weight="400" text-anchor="middle">0 ms</text>
+<line class="grid" x1="244.44444444444446" y1="92" x2="244.44444444444446" y2="304"/>
+<text class="t2" x="244.44444444444446" y="322" font-size="11" font-weight="400" text-anchor="middle">1 ms</text>
+<line class="grid" x1="368.8888888888889" y1="92" x2="368.8888888888889" y2="304"/>
+<text class="t2" x="368.8888888888889" y="322" font-size="11" font-weight="400" text-anchor="middle">2 ms</text>
+<line class="grid" x1="493.3333333333333" y1="92" x2="493.3333333333333" y2="304"/>
+<text class="t2" x="493.3333333333333" y="322" font-size="11" font-weight="400" text-anchor="middle">3 ms</text>
+<line class="grid" x1="617.7777777777778" y1="92" x2="617.7777777777778" y2="304"/>
+<text class="t2" x="617.7777777777778" y="322" font-size="11" font-weight="400" text-anchor="middle">4 ms</text>
+<text class="t1" x="108" y="124" font-size="14" font-weight="600" text-anchor="end">a</text>
+<path class="ref" d="M120,98 H200.62222222222223 Q204.62222222222223,98 204.62222222222223,102 V114 Q204.62222222222223,118 200.62222222222223,118 H120 Z"/>
+<text class="t2" x="210.62222222222223" y="113" font-size="12" font-weight="400" text-anchor="start">0.68 ms</text>
+<path class="s1" d="M120,120 H140.88888888888889 Q144.88888888888889,120 144.88888888888889,124 V136 Q144.88888888888889,140 140.88888888888889,140 H120 Z"/>
+<text class="t1" x="150.88888888888889" y="135" font-size="12.5" font-weight="600" text-anchor="start">0.20 ms  ·  3.4× faster</text>
+<text class="t1" x="108" y="176" font-size="14" font-weight="600" text-anchor="end">a·b</text>
+<path class="ref" d="M120,150 H379.82222222222225 Q383.82222222222225,150 383.82222222222225,154 V166 Q383.82222222222225,170 379.82222222222225,170 H120 Z"/>
+<text class="t2" x="389.82222222222225" y="165" font-size="12" font-weight="400" text-anchor="start">2.12 ms</text>
+<path class="s1" d="M120,172 H155.82222222222222 Q159.82222222222222,172 159.82222222222222,176 V188 Q159.82222222222222,192 155.82222222222222,192 H120 Z"/>
+<text class="t1" x="165.82222222222222" y="187" font-size="12.5" font-weight="600" text-anchor="start">0.32 ms  ·  6.6× faster</text>
+<text class="t1" x="108" y="228" font-size="14" font-weight="600" text-anchor="end">a·b + c</text>
+<path class="ref" d="M120,202 H542.8444444444444 Q546.8444444444444,202 546.8444444444444,206 V218 Q546.8444444444444,222 542.8444444444444,222 H120 Z"/>
+<text class="t2" x="552.8444444444444" y="217" font-size="12" font-weight="400" text-anchor="start">3.43 ms</text>
+<path class="s1" d="M120,224 H164.53333333333333 Q168.53333333333333,224 168.53333333333333,228 V240 Q168.53333333333333,244 164.53333333333333,244 H120 Z"/>
+<text class="t1" x="174.53333333333333" y="239" font-size="12.5" font-weight="600" text-anchor="start">0.39 ms  ·  8.8× faster</text>
+<text class="t1" x="108" y="280" font-size="14" font-weight="600" text-anchor="end">a·b·c</text>
+<path class="ref" d="M120,254 H648.6222222222223 Q652.6222222222223,254 652.6222222222223,258 V270 Q652.6222222222223,274 648.6222222222223,274 H120 Z"/>
+<text class="t2" x="658.6222222222223" y="269" font-size="12" font-weight="400" text-anchor="start">4.28 ms</text>
+<path class="s1" d="M120,276 H172.0 Q176.0,276 176.0,280 V292 Q176.0,296 172.0,296 H120 Z"/>
+<text class="t1" x="182.0" y="291" font-size="12.5" font-weight="600" text-anchor="start">0.45 ms  ·  9.5× faster</text>
+<line class="axis" x1="120" y1="92" x2="120" y2="304"/>
+<rect class="ref" x="28" y="338" width="12" height="12" rx="3"/>
+<text class="t2" x="46" y="348" font-size="12" font-weight="400" text-anchor="start">original prover</text>
+<rect class="s1" x="169.0" y="338" width="12" height="12" rx="3"/>
+<text class="t2" x="187.0" y="348" font-size="12" font-weight="400" text-anchor="start">my optimized prover</text>
+<text class="t2" x="28" y="378" font-size="11.5" font-weight="400" text-anchor="start">All t-points vectorized in one tensor · additive MLE trick replaces modular multiplies · one fused 64-bit reduction · 60/60 cases pass</text>
+</svg>

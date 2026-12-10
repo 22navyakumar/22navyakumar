@@ -23,6 +23,13 @@ Benchmarked training-free KV-cache compression (H2O, SnapKV, StreamingLLM, Pyram
 My part of this four-person team project was the graph-partitioning experiment (E1). A single TensorRT engine is **6.6× faster** than PyTorch eager. Every TensorRT↔PyTorch boundary adds cost, and the number of boundaries tracks latency closely (Spearman 0.93).
 `Torch-TensorRT` `TensorRT` `Nsight` `FP16`
 
+### 🔐 [Sumcheck](https://github.com/Srijan1972/Sumcheck): accelerating zero-knowledge proof kernels in JAX
+
+<a href="https://github.com/Srijan1972/Sumcheck"><img src="./assets/sumcheck-speedup.svg" alt="Sum-Check prover latency at 16 variables on CPU, original vs optimized: a 0.68 to 0.20 ms (3.4x), a*b 2.12 to 0.32 ms (6.6x), a*b+c 3.43 to 0.39 ms (8.8x), a*b*c 4.28 to 0.45 ms (9.5x)." width="100%"></a>
+
+A team project (ECE-GY 9413, with Srijan Gupta and Vanshika Bagaria) to optimize the Sum-Check prover and the Number Theoretic Transform for CPU, GPU and TPU. I rewrote the 32-bit Sum-Check prover: one vectorized tensor for all evaluation points, an additive trick that removes the modular multiplies, and a single fused 64-bit reduction. That made it **up to 9.5× faster**, and all 60/60 test cases pass. Team results: a **510×** CPU-to-GPU speedup for Sum-Check, and an NTT that runs in **161 µs** at batch 48, N = 2¹⁶.
+`JAX` `XLA` `CUDA GPU` `TPU` `modular arithmetic`
+
 ### ☁️ [aesthetic_hub](https://github.com/22navyakumar/aesthetic_hub): MLOps platform for an ML photo-ranking system
 
 <a href="https://github.com/22navyakumar/aesthetic_hub"><img src="./assets/aesthetic-hub-architecture.svg" alt="Architecture: Terraform and Ansible provision a Kubernetes cluster running Immich; Argo Workflows train and evaluate models tracked in MLflow and MinIO; ArgoCD and Helm roll out staging, canary and production; Prometheus, Alertmanager and Grafana monitor the cluster." width="100%"></a>
@@ -41,6 +48,7 @@ Diagnosing representation collapse in Joint-Embedding Predictive Architectures t
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat&logo=pytorch&logoColor=white)
 ![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat&logo=huggingface&logoColor=black)
+![JAX](https://img.shields.io/badge/JAX-A8B9CC?style=flat&logo=google&logoColor=black)
 ![TensorRT](https://img.shields.io/badge/TensorRT-76B900?style=flat&logo=nvidia&logoColor=white)
 ![Weights & Biases](https://img.shields.io/badge/W%26B-FFBE00?style=flat&logo=weightsandbiases&logoColor=black)
 ![MLflow](https://img.shields.io/badge/MLflow-0194E2?style=flat&logo=mlflow&logoColor=white)

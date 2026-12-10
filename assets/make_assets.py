@@ -247,4 +247,36 @@ def arch():
     write("aesthetic-hub-architecture.svg", svg(W, H, "\n".join(b), "Aesthetic Hub MLOps architecture"))
 
 
-banner(); qwen(); trt(); arch()
+# ---------------------------------------------------------------- Sum-Check chart
+def sumcheck():
+    # Source: Srijan1972/Sumcheck doc.md section 5 (commit 889809a by 22navyakumar),
+    # vars16 base polynomials, CPU, median of 5 timed runs after 3 warm-ups.
+    data = [("a", 0.68, 0.20), ("a·b", 2.12, 0.32), ("a·b + c", 3.43, 0.39), ("a·b·c", 4.28, 0.45)]
+    W, H = 880, 400
+    b = [text(28, 40, "Sum-Check prover in JAX · my rewrite of the 32-bit prover", size=18, weight=700),
+         text(28, 62, "Median latency per polynomial, 16 variables, CPU · lower is better", cls="t2", size=13)]
+    top, lx = 92, 120
+    scale = (W - lx - 200) / 4.5
+    for k in range(0, 5):
+        gx = lx + k * scale
+        b.append(f'<line class="grid" x1="{gx}" y1="{top}" x2="{gx}" y2="{top+212}"/>')
+        b.append(text(gx, top + 230, f"{k} ms", cls="t2", size=11, anchor="middle"))
+    for i, (lab, base, opt) in enumerate(data):
+        y = top + 6 + i * 52
+        b.append(text(lx - 12, y + 26, lab, size=14, weight=600, anchor="end"))
+        b.append(hbar(lx, y, base * scale, 20, "ref"))
+        b.append(text(lx + base * scale + 6, y + 15, f"{base:.2f} ms", cls="t2", size=12))
+        b.append(hbar(lx, y + 22, opt * scale, 20, "s1"))
+        b.append(text(lx + opt * scale + 6, y + 37, f"{opt:.2f} ms  ·  {base/opt:.1f}× faster", size=12.5, weight=600))
+    b.append(f'<line class="axis" x1="{lx}" y1="{top}" x2="{lx}" y2="{top+212}"/>')
+    lgx = 28
+    for cls, lab in [("ref", "original prover"), ("s1", "my optimized prover")]:
+        b.append(f'<rect class="{cls}" x="{lgx}" y="{H-62}" width="12" height="12" rx="3"/>')
+        b.append(text(lgx + 18, H - 52, lab, cls="t2", size=12))
+        lgx += 18 + len(lab) * 6.6 + 24
+    b.append(text(28, H - 22, "All t-points vectorized in one tensor · additive MLE trick replaces modular multiplies · "
+                  "one fused 64-bit reduction · 60/60 cases pass", cls="t2", size=11.5))
+    write("sumcheck-speedup.svg", svg(W, H, "\n".join(b), "Sum-Check prover speedup"))
+
+
+banner(); qwen(); trt(); arch(); sumcheck()
