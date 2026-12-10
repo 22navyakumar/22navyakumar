@@ -17,7 +17,7 @@ I work on making models cheaper and faster to run: compiling graphs for inferenc
 
 <a href="https://github.com/22navyakumar/qwen3-vl-efficiency"><img src="./assets/qwen-kv.svg" alt="Prefill latency on MMMU: 127 ms without compression, 373 ms for H2O at cr 0, 186 ms for H2O at cr 0.5. Accuracy change at 50% compression: H2O +1.2 pp, PyramidKV +0.7, SnapKV -1.3, StreamingLLM -4.2." width="100%"></a>
 
-An 84-run sweep of training-free KV-cache eviction (H2O, SnapKV, StreamingLLM, PyramidKV, modality-aware H2O) on Qwen3-VL-4B, run on an A100. Compression is mostly accuracy-neutral. But H2O's "2× prefill speedup" only pays back the attention-statistics overhead it adds itself: at 50% compression it is still about 1.5× slower than not compressing.
+My part of the team project [cache-me-if-you-can](https://github.com/anokhimehta/cache-me-if-you-can), which makes Qwen3-VL inference cheaper. It's an 84-run sweep of training-free KV-cache eviction (H2O, SnapKV, StreamingLLM, PyramidKV, modality-aware H2O) on Qwen3-VL-4B, run on an A100. Compression is mostly accuracy-neutral. But H2O's "2× prefill speedup" only pays back the attention-statistics overhead it adds itself: at 50% compression it is still about 1.5× slower than not compressing.
 `PyTorch` `transformers` `kvpress` `Slurm`
 
 ### ⚡ [workload-aware-tensorRT](https://github.com/22navyakumar/workload-aware-tensorRT): what does graph partitioning cost in Torch-TensorRT?
