@@ -60,6 +60,9 @@ ONNX models served on Triton, with GitOps rollout through staging → 10% canary
 
 ## 🧲 Also working on
 
+**[wse-linalg-kernels](https://github.com/22navyakumar/wse-linalg-kernels)** *(early stage)*: distributed GEMV, GEMM (SUMMA) and softmax kernels for the Cerebras Wafer-Scale Engine, written in CSL. It comes with `wsekit`, a latency/bandwidth model of the PE mesh used to search the design space before running anything: reduction topology (chain, bidirectional or tree), SUMMA panel width, double buffering, and two-pass vs online softmax. The model checks numerics against NumPy (105 tests). Next step: run the kernels on the SDK's cycle-accurate simulator and calibrate the model against those measurements.
+`CSL` `Cerebras WSE` `dataflow` `performance modelling`
+
 **Active Matter JEPA** *(team project, NYU Deep Learning)*: studying representation collapse in Joint-Embedding Predictive Architectures trained on physics simulations ([`active_matter`](https://huggingface.co/datasets/polymathic-ai/active_matter), The Well). We're designing a new anti-collapse regularizer.
 
 ## 🛠️ Stack
